@@ -1,0 +1,369 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: #f5f7fb;
+    padding: 12px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #1e2f3e;
+}
+
+.app {
+    max-width: 600px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+header {
+    background: #1f5e7a;
+    color: white;
+    padding: 16px 20px 8px 20px;
+}
+
+h1 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+.tabs {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.tab-btn {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    padding: 8px 12px;
+    border-radius: 40px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: white;
+    cursor: pointer;
+    flex: 1;
+    text-align: center;
+}
+
+.tab-btn.active {
+    background: white;
+    color: #1f5e7a;
+}
+
+.tab-content {
+    display: none;
+    padding: 20px;
+    background: white;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Resumen */
+.resumen-cards {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.card-resumen {
+    background: #f0f6fa;
+    border-radius: 24px;
+    padding: 12px;
+    flex: 1;
+    min-width: 100px;
+    text-align: center;
+}
+
+.card-resumen .label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    color: #4a6f86;
+    display: block;
+}
+
+.card-resumen .valor {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #1a5d7a;
+    display: block;
+    margin-top: 6px;
+}
+
+.historial h3, .carrito-lista h3, .agregar-desde-catalogo h3, .agregar-manual h3 {
+    font-size: 0.9rem;
+    margin: 12px 0 8px 0;
+    color: #1f5e7a;
+}
+
+.lista-pedidos {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+    max-height: 380px;
+    overflow-y: auto;
+}
+
+.pedido-item {
+    background: #fafcff;
+    border-radius: 20px;
+    border: 1px solid #e2edf2;
+    overflow: hidden;
+}
+
+.pedido-header {
+    background: #f3f9ff;
+    padding: 12px;
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+    cursor: pointer;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.pedido-detalle {
+    padding: 12px;
+    border-top: 1px solid #e2edf2;
+    font-size: 0.75rem;
+    background: white;
+    display: none;
+}
+
+.pedido-detalle.open {
+    display: block;
+}
+
+.pedido-producto {
+    margin-bottom: 6px;
+    padding-left: 8px;
+    border-left: 2px solid #8fc1d4;
+}
+
+.btn-eliminar-pedido {
+    background: #e04e4e;
+    border: none;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 30px;
+    font-size: 0.7rem;
+    cursor: pointer;
+}
+
+/* Catálogo */
+.agregar-producto {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.agregar-producto input, .selector-producto select, .selector-producto input, .manual-inputs input {
+    flex: 1;
+    padding: 8px 12px;
+    border-radius: 40px;
+    border: 1px solid #cbdde6;
+    font-size: 0.85rem;
+    background: white;
+}
+
+button {
+    background: #1f5e7a;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 40px;
+    font-weight: 500;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.btn-secundario {
+    background: #e0e7ed;
+    color: #1f5e7a;
+}
+
+.btn-primario {
+    background: #2c7a47;
+}
+
+.lista-catalogo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 380px;
+    overflow-y: auto;
+}
+
+.producto-catalogo {
+    background: #f8fafc;
+    border-radius: 60px;
+    padding: 8px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.producto-info {
+    font-weight: 500;
+    font-size: 0.85rem;
+}
+
+.producto-precio {
+    font-weight: 600;
+    color: #1f5e7a;
+}
+
+.producto-acciones {
+    display: flex;
+    gap: 6px;
+}
+
+.btn-editar, .btn-eliminar {
+    background: none;
+    padding: 4px 10px;
+    font-size: 0.7rem;
+    border: 1px solid #cbdde6;
+}
+
+.btn-editar {
+    background: #eef2f5;
+    color: #1f5e7a;
+}
+
+.btn-eliminar {
+    background: #fce4e4;
+    color: #b33;
+    border-color: #f0c0c0;
+}
+
+/* Carrito */
+.selector-producto, .manual-inputs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+    align-items: center;
+}
+
+.selector-producto select, .selector-producto input, .manual-inputs input {
+    flex: 1 1 120px;
+}
+
+.items-carrito {
+    background: #fafcfe;
+    border-radius: 20px;
+    padding: 8px;
+    margin: 12px 0;
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+.carrito-item {
+    background: white;
+    border-radius: 20px;
+    padding: 10px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #e2edf2;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.item-detalle {
+    font-size: 0.8rem;
+    flex: 2;
+}
+
+.item-acciones button {
+    background: none;
+    padding: 4px 8px;
+    font-size: 0.7rem;
+    margin-left: 4px;
+}
+
+.btn-eliminar-item {
+    background: #f7cfcf;
+    color: #a33;
+}
+
+.btn-editar-cantidad {
+    background: #eef2f5;
+    color: #1f5e7a;
+}
+
+.total-carrito {
+    text-align: right;
+    font-size: 1.1rem;
+    padding: 8px;
+    border-top: 1px solid #dee9ef;
+    margin-top: 6px;
+}
+
+.pago {
+    margin-top: 20px;
+    background: #f9fbfd;
+    border-radius: 24px;
+    padding: 14px;
+}
+
+.pago label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 5px;
+    font-size: 0.75rem;
+}
+
+.pago input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 40px;
+    border: 1px solid #cbdde6;
+    margin-bottom: 10px;
+}
+
+.vuelto-preview {
+    background: #e6f4ea;
+    border-radius: 40px;
+    padding: 8px;
+    text-align: center;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+footer {
+    text-align: center;
+    padding: 12px;
+    background: #f5f7fb;
+    font-size: 0.65rem;
+    color: #6f8ea3;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 8px;
+    }
+    .tab-btn {
+        font-size: 0.7rem;
+        padding: 6px 8px;
+    }
+    .card-resumen .valor {
+        font-size: 1.2rem;
+    }
+}

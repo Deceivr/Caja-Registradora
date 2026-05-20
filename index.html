@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Mi Caja | Mypime</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header>
+            <h1>📦 Caja Registradora Virtual</h1>
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="resumen">📊 Resumen del día</button>
+                <button class="tab-btn" data-tab="catalogo">📋 Catálogo</button>
+                <button class="tab-btn" data-tab="carrito">🛒 Carrito</button>
+            </div>
+        </header>
+
+        <main>
+            <!-- Resumen -->
+            <div id="resumen" class="tab-content active">
+                <div class="resumen-cards">
+                    <div class="card-resumen">
+                        <span class="label">💰 Total ventas hoy</span>
+                        <span class="valor" id="totalVentasHoy">0.00</span>
+                    </div>
+                    <div class="card-resumen">
+                        <span class="label">🧾 Pedidos hoy</span>
+                        <span class="valor" id="totalPedidosHoy">0</span>
+                    </div>
+                    <div class="card-resumen">
+                        <span class="label">🔄 Vuelto entregado hoy</span>
+                        <span class="valor" id="totalVueltoHoy">0.00</span>
+                    </div>
+                </div>
+                <div class="historial">
+                    <h3>📜 Pedidos de hoy</h3>
+                    <div id="listaPedidos" class="lista-pedidos"></div>
+                    <button id="borrarTodoHoy" class="btn-secundario">🗑️ Borrar todas las ventas de hoy</button>
+                </div>
+            </div>
+
+            <!-- Catálogo -->
+            <div id="catalogo" class="tab-content">
+                <div class="agregar-producto">
+                    <input type="text" id="nuevoNombre" placeholder="Nombre del producto" autocomplete="off">
+                    <input type="number" id="nuevoPrecio" placeholder="Precio (CUP)" step="any">
+                    <button id="btnAgregarProducto">➕ Agregar</button>
+                </div>
+                <div class="lista-catalogo" id="listaCatalogo"></div>
+            </div>
+
+            <!-- Carrito -->
+            <div id="carrito" class="tab-content">
+                <!-- Sección: Agregar producto del catálogo -->
+                <div class="agregar-desde-catalogo">
+                    <h3>📦 Desde catálogo</h3>
+                    <div class="selector-producto">
+                        <select id="selectProductoCatalogo">
+                            <option value="">-- Seleccionar producto --</option>
+                        </select>
+                        <input type="number" id="cantidadProducto" placeholder="Cantidad" value="1" step="any" min="0.01">
+                        <button id="btnAgregarAlCarrito">Añadir</button>
+                    </div>
+                </div>
+
+                <!-- Sección: Producto manual (nuevo) -->
+                <div class="agregar-manual">
+                    <h3>✏️ Producto manual (no está en catálogo)</h3>
+                    <div class="manual-inputs">
+                        <input type="text" id="manualNombre" placeholder="Nombre del producto" autocomplete="off">
+                        <input type="number" id="manualPrecio" placeholder="Precio (CUP)" step="any">
+                        <input type="number" id="manualCantidad" placeholder="Cantidad" value="1" step="any" min="0.01">
+                        <button id="btnAgregarManual">➕ Añadir al carrito</button>
+                    </div>
+                </div>
+
+                <div class="carrito-lista">
+                    <h3>🛍️ Carrito actual</h3>
+                    <div id="itemsCarrito" class="items-carrito"></div>
+                    <div class="total-carrito">
+                        <strong>Total:</strong> <span id="totalCarrito">0.00</span> CUP
+                    </div>
+                </div>
+
+                <div class="pago">
+                    <label>💵 Dinero que entrega el cliente:</label>
+                    <input type="number" id="montoRecibido" placeholder="0.00" step="any">
+                    <div id="vueltoPreview" class="vuelto-preview">🔄 Vuelto: 0.00 CUP</div>
+                    <button id="btnRegistrarVenta" class="btn-primario">✅ Registrar venta</button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <small>Datos guardados localmente · Turno diario</small>
+        </footer>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
